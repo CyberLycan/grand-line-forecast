@@ -1,0 +1,223 @@
+/* Video Background Styling */
+#bg-video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  min-width: 100vw;
+  min-height: 100vh;
+  object-fit: cover;
+  z-index: -1;
+}
+
+/* Body Styles */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+  color: #fff;
+  position: relative;
+  z-index: 1;
+}
+
+/* Custom Cursor */
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 55px;
+  height: 55px;
+  background: url("/assets/climatact-cursor.png") no-repeat center center;
+  background-size: contain;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%) scale(1);
+  transition: transform 0.2s ease;
+}
+
+/* Heading Styles */
+h1 {
+  font-family: "Pirata One", cursive;
+  text-align: center;
+  font-size: 2.8rem;
+  margin-top: 30px;
+  color: #ffb347;
+  text-shadow: 2px 2px 6px #000;
+}
+
+/* Quote Styles */
+.quote {
+  text-align: center;
+  font-style: italic;
+  color: #fff7e6;
+  margin-top: -8px;
+  margin-bottom: 25px;
+  font-size: 1.2rem;
+  text-shadow: 1px 1px 3px #000;
+}
+
+/* Weather Report Styles */
+.weather-report {
+  max-width: 600px;
+  margin: 0 auto;
+  background: rgba(0, 0, 50, 0.6);
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+  z-index: 2;
+  position: relative;
+}
+
+/* Section Styles */
+.section {
+  margin-bottom: 20px;
+}
+
+.section h2 {
+  font-size: 1.8rem;
+  margin-bottom: 8px;
+  color: #ffdd57;
+  text-shadow: 1px 1px 3px #000;
+}
+
+.section p {
+  font-size: 1rem;
+  margin: 5px 0;
+  line-height: 1.5;
+  color: #f9f9f9;
+  text-shadow: 1px 1px 2px #222;
+}
+
+/* Navigation Button Styles */
+.nav-button {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  padding: 10px 15px;
+  border-radius: 10px;
+  font-size: 1rem;
+  text-decoration: none;
+  font-family: "Poppins", sans-serif;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  transition: background 0.3s ease;
+  z-index: 10000;
+}
+
+.nav-button:hover {
+  background: rgba(255, 193, 7, 0.8);
+  color: #000;
+}
+
+/* Footer Styles */
+footer {
+  text-align: center;
+  padding: 15px;
+  font-size: 0.95rem;
+  color: #f8f8f8;
+  text-shadow: 1px 1px 2px #000;
+  font-style: italic;
+  z-index: 2;
+  position: relative;
+}
+
+/* Nami Flair Animation */
+.nami-flair {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  height: 70px;
+  width: 70px;
+  animation: float 3s ease-in-out infinite;
+  z-index: 2;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+
+/* Forecast Tray Section Titles */
+.forecast-section-title {
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #ffdd57;
+  margin-bottom: 12px;
+  margin-top: 30px;
+  text-align: center;
+  text-shadow: 1px 1px 3px #000;
+}
+
+/* Forecast Tray Styles */
+.forecast-tray {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 20px auto;
+  width: 95%;
+  max-width: 600px;
+  background: rgba(0, 0, 0, 0.75);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+  z-index: 2;
+  position: relative;
+}
+
+.forecast-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 12px 16px;
+  border-radius: 12px;
+  animation: fadeIn 0.5s ease forwards;
+  opacity: 0;
+}
+
+.forecast-item .icon-placeholder {
+  width: 60px;
+  height: 60px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: #ccc;
+  margin-bottom: 8px;
+}
+
+.forecast-item img {
+  width: 48px;
+  height: 48px;
+  animation: bounce 1.5s infinite;
+}
+
+.forecast-item .details {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+.forecast-item .details span {
+  font-size: 0.95rem;
+  color: #ffdd57;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}

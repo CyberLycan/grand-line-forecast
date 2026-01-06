@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zoro's AQI</title>
+
+    <!-- Font Imports -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="zoro.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="text-white font-[Poppins] bg-black/90">
+    <!-- 🎥 Live Background Video -->
+    <div class="video-wrapper">
+      <video id="zoro-background" autoplay muted loop>
+        <source
+          src="/assets/backgrounds/zoro-background.mp4"
+          type="video/mp4"
+        />
+      </video>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div id="custom-cursor"></div>
+
+    <!-- Navigation Back Button -->
+    <a
+      href="index.html#crew"
+      class="nav-button text-green-500 absolute top-6 left-6 text-lg font-semibold hover:text-white transition"
+      >← Back to Homepage</a
+    >
+
+    <!-- Main Content Wrapper -->
+    <div
+      class="relative min-h-screen flex flex-col items-center justify-center py-20 px-6"
+    >
+      <!-- Header -->
+      <div class="mb-14 text-center">
+        <h1 class="text-5xl font-[Pirata One] text-green-500 leading-tight">
+          Zoro’s Air Quality Index
+        </h1>
+        <p class="italic mt-2 text-gray-300">
+          “I don’t fear anything, not even bad air.”
+        </p>
+      </div>
+
+      <!-- Cards Column -->
+      <div class="flex flex-col items-center w-full max-w-xl space-y-10">
+        <!-- AQI Display -->
+        <div
+          class="bg-[#122218]/95 backdrop-blur-md border border-green-700 rounded-xl p-6 w-full shadow-md"
+        >
+          <h2 class="text-2xl font-semibold mb-2 text-green-400">
+            Current Air Quality Index
+          </h2>
+          <p id="aqi-value" class="text-4xl font-bold text-green-300">--</p>
+          <p class="text-sm mt-1 text-gray-200">Based on your location</p>
+        </div>
+
+        <!-- AQI Chart -->
+        <div class="w-full max-w-xl">
+          <canvas id="aqiChart"></canvas>
+        </div>
+
+        <!-- AQI Tips Section -->
+        <div
+          class="bg-[#122218]/95 backdrop-blur-md border border-green-700 rounded-xl p-6 w-full shadow-md"
+        >
+          <h3 class="text-xl font-semibold mb-2 text-green-400">
+            Zoro's Tips for Clean Air
+          </h3>
+          <ul class="list-disc list-inside space-y-1 text-gray-200">
+            <li>Avoid outdoor activities during high AQI days.</li>
+            <li>Use air purifiers indoors to improve air quality.</li>
+            <li>Wear a mask if air quality is poor.</li>
+            <li>Consider installing air quality sensors at home.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Zoro JS File -->
+    <script src="zoro.js"></script>
+
+    <script>
+      // Floating Character Flair (Zoro)
+      const flairImagePath = "/assets/Zoro.png"; // Placeholder for the character flair icon path
+      const flair = document.createElement("img");
+      flair.src = flairImagePath;
+      flair.alt = "Zoro Flair";
+      flair.style.position = "fixed";
+      flair.style.top = "20px";
+      flair.style.right = "20px";
+      flair.style.width = "70px";
+      flair.style.opacity = "0.9";
+      flair.style.zIndex = "9999";
+      flair.style.filter = "drop-shadow(0 0 5px white)";
+      flair.style.animation = "float 3s ease-in-out infinite";
+      document.body.appendChild(flair);
+
+      // Floating Animation for Flair
+      const style = document.createElement("style");
+      style.innerHTML = ` 
+        @keyframes float {
+          0% {
+            transform: translateY(0);
+          }
+          50% {
+            transform: translateY(-10px);
+          }
+          100% {
+            transform: translateY(0);
+          }
+        }
+      `;
+      document.head.appendChild(style);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usopp's Visibility Tracker</title>
+    <link rel="stylesheet" href="usopp.css">
+</head>
+<body>
+
+    <!-- Static background image -->
+    <div class="static-bg"></div>
+
+    <header>
+        <h1>Usopp’s Visibility Tracker</h1>
+        <div id="usopp-quote" class="quote"></div>
+    </header>
+
+    <main>
+        <section id="visibility-info" class="visibility-info">
+            <!-- Visibility data will be injected dynamically -->
+            <div id="visibility-value">Loading visibility...</div>
+            <div id="visibility-icon"></div>
+            <canvas id="visibility-chart"></canvas>
+        </section>
+
+        <section id="weather-details" class="weather-details">
+            <!-- Weather details will be injected dynamically -->
+            <div id="humidity-section">
+                <strong>Humidity:</strong> <span id="humidity-value">Loading...</span>
+            </div>
+            <div id="wind-speed-section">
+                <strong>Wind Speed:</strong> <span id="wind-speed-value">Loading...</span>
+            </div>
+            <div id="fog-conditions-section">
+                <strong>Foggy Conditions:</strong> <span id="fog-conditions">Loading...</span>
+            </div>
+        </section>
+    </main>
+
+    <!-- Floating Character Flair Icon -->
+    <div id="character-flair" class="flair-icon"></div>
+
+    <!-- Dynamic Cursor -->
+    <div id="custom-cursor"></div>
+
+    <!-- Navigation Back Button -->
+    <a href="index.html#crew" class="nav-button">← Back to Homepage</a>
+
+    <footer>
+        <p>Powered by WeatherAPI</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="usopp.js"></script>
+
+</body>
+</html>

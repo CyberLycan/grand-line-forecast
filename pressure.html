@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Franky - Pressure Index</title>
+
+  <!-- Fonts and Styles -->
+  <link rel="stylesheet" href="franky.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Poppins&display=swap" rel="stylesheet">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <!-- Static Background -->
+  <div class="static-bg"></div>
+
+  <!-- Floating Elements -->
+  <div id="custom-cursor"></div>
+  <div id="character-flair"></div>
+  <a href="index.html" class="nav-button">Back to Grand Line</a>
+
+  <!-- Header -->
+  <header class="main-header">
+    <h1>Atmospheric Pressure Index</h1>
+    <p id="franky-quote">"It's SUPER to stay pressurized under pressure!"</p>
+  </header>
+
+  <!-- Pressure Reading Section -->
+  <section class="pressure-index-info">
+    <div id="pressure-icon">⚙️</div>
+    <div id="pressure-value">Pressure: <span>--</span> hPa</div>
+
+    <div id="pressure-status-tray">
+      <p class="status-label">Status: <span id="pressure-status">--</span></p>
+      <p class="impact-tip">Impact: <span id="pressure-impact">--</span></p>
+    </div>
+  </section>
+
+  <!-- Live Pressure Chart -->
+  <section class="chart-section">
+    <div class="chart-container">
+      <canvas id="pressureChart"></canvas>
+    </div>
+  </section>
+
+  <!-- Additional Weather Data -->
+  <section id="weather-details">
+    <div>Temperature: <span id="temp">--</span>°C</div>
+    <div>Humidity: <span id="humidity">--</span>%</div>
+    <div>Time: <span id="current-time">--</span></div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>Franky's Tech Lab ✦ Grand Line Forecast © 2025</p>
+  </footer>
+
+  <!-- Script -->
+  <script src="franky.js"></script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #fff3e0; /* Luffy's orange/yellow theme */
+    color: #1e3c72; /* Deep blue for text */
+    text-align: center;
+    padding: 2rem;
+    cursor: none;
+    position: relative;
+    background-image: url('/assets/backgrounds/luffy-background.jpg'); /* Custom Background */
+    background-size: cover;
+    background-position: center;
+    z-index: -1;
+    opacity: 0.95; /* Slightly reduced opacity for better readability */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+h2, h3 {
+    font-family: 'Pirata', serif;
+    color: #ff5722;
+}
+
+.weather-summary-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    max-width: 1000px;
+    margin: 0;
+    padding: 2rem;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.weather-summary-title {
+    font-size: 3.5rem;
+    font-family: 'Pirata', serif;
+    background: linear-gradient(45deg, #ff5722, #ff9800);
+    color: transparent;
+    background-clip: text;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.weather-summary-subtitle {
+    font-size: 1.2rem;
+    color: #1e3c72;
+    opacity: 0.8;
+    margin-bottom: 2rem;
+}
+
+/* New Design for Weather Summary Card Layout */
+#weather-summary {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin-top: 2rem;
+}
+
+.summary-card {
+    background: rgba(255, 255, 255, 0.85);
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(6px);
+    width: 100%;
+    max-width: 350px;
+    text-align: center;
+    font-size: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: auto;
+}
+
+/* Removing the small card and any related styling */
+
+/* Main Card Title */
+.summary-card h3 {
+    font-size: 1.6rem;
+    font-family: 'Pirata', serif;
+    color: #ff5722;
+    margin-bottom: 1rem;
+}
+
+/* Main Card Text */
+.summary-card p {
+    font-size: 1rem;
+    color: #1e3c72;
+}
+
+footer {
+    font-size: 1rem;
+    margin-top: 3rem;
+    opacity: 0.8;
+}
+
+.nav-button {
+    position: fixed;
+    bottom: 10px;
+    left: 10px;
+    background-color: #ff5722;
+    color: white;
+    padding: 1rem 2.5rem;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 1.2rem;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+    font-family: 'Pirata', serif;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.nav-button:hover {
+    background-color: #ff9800;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* Custom Cursor */
+#custom-cursor {
+    position: fixed;
+    width: 80px;
+    height: 80px;
+    background-image: url('./assets/luffy-cursor.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s ease-out;
+    transform: translate(-50%, -50%);
+}
+
+#custom-cursor:hover {
+    transform: scale(1.3);
+}
+
+/* Floating Character Flair Icon */
+#character-flair {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 80px;
+    height: 80px;
+    background-image: url('/assets/Luffy.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: transparent;
+    z-index: 9999;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .weather-summary-section {
+        padding: 1.5rem;
+    }
+
+    .summary-card {
+        width: 90%;
+    }
+
+    .weather-summary-title {
+        font-size: 2.8rem;
+    }
+
+    .nav-button {
+        font-size: 1rem;
+        padding: 0.9rem 1.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .summary-card {
+        padding: 1rem;
+        font-size: 1rem;
+    }
+
+    .weather-summary-title {
+        font-size: 2.3rem;
+    }
+
+    .nav-button {
+        padding: 0.8rem;
+    }
+}

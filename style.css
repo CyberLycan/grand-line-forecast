@@ -1,0 +1,152 @@
+/* Import fonts */
+@import url("https://fonts.googleapis.com/css2?family=Bangers&family=Pirata+One&family=Poppins&display=swap");
+
+/* Base styles */
+/* Base styles */
+body {
+  margin: 0;
+  padding: 100px 4px 40px;
+  font-family: "Poppins", sans-serif;
+  background: url('assets/backgrounds/homepage-bg.jpg');
+  background-size: cover; /* Ensure the image covers the entire background */
+  background-position: center; /* Center the background image */
+  background-attachment: fixed; /* Make the background fixed while scrolling */
+  color: #fff;
+  text-align: center;
+  cursor: none !important; /* Hide default system cursor for the entire page */
+}
+
+
+header {
+  padding: 2rem 1rem;
+  background-color: rgba(0, 0, 0, 0.3);
+}
+
+header h1 {
+  font-family: "Pirata One", cursive;
+  font-size: 3rem;
+  margin-bottom: 0.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+header h1 img {
+  height: 60px;
+  width: auto;
+  margin-right: 10px;
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  color: #a0d8ef;
+}
+
+button#getLocationBtn {
+  padding: 1rem 2rem;
+  font-size: 1rem;
+  background-color: #ffd700;
+  color: #000;
+  border: none;
+  border-radius: 1.5rem;
+  cursor: none !important; /* Disable cursor on button */
+  margin-top: 5rem;
+  transition: transform 0.2s ease;
+}
+
+button#getLocationBtn:hover {
+  transform: scale(1.05);
+}
+
+#loader {
+  margin-top: 2rem;
+}
+
+#loader img {
+  width: 100px;
+  height: 100px;
+  margin-bottom: 1rem;
+  animation: spin 3.5s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hidden {
+  display: none;
+}
+
+.icon-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr); /*5 Column grid*/
+  gap: 1.5rem;
+  padding: 2rem;
+  margin: 0 auto;
+  max-width: 1000px;
+}
+
+.icon-card {
+  background: none; /* remove card background */
+  border: none; /* remove any border */
+  padding: 0.5rem;
+  text-align: center;
+  cursor: none !important; /* Disable cursor on icon cards */
+  transition: transform 0.2s ease;
+}
+
+.icon-card:hover {
+  transform: scale(1.05);
+}
+
+.icon-card img {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 50%; /* make the image perfectly circular */
+  border: 3px solid #ffd700; /* gold ring like Instagram highlights */
+  padding: 2px;
+  background-color: #fff;
+}
+
+.icon-card p {
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  color: #fff;
+}
+
+footer {
+  margin-top: 4rem;
+  padding: 1rem;
+  font-size: 0.9rem;
+  color: #aaa;
+  background-color: rgba(0, 0, 0, 0.2);
+}
+
+/* Custom cursor styles */
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 48px;
+  height: 48px;
+  background: url("assets/cursor.png") no-repeat center center;
+  background-size: cover;
+  pointer-events: none; /* Ensure cursor doesn't block interactions */
+  z-index: 9999; /* Ensure cursor stays on top of other elements */
+  transform: translate(-50%, -50%) scale(1);
+  transition: transform 0.2s ease;
+}
+
+/* Disable cursor on all interactive elements */
+button,
+a,
+.icon-card,
+.icon-card * {
+  cursor: none !important;
+}

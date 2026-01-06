@@ -1,0 +1,243 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+:root {
+    --primary-color: #d4a373;
+    --secondary-color: #333;
+    --background-color: #f4f1e1;
+    --accent-color: #ff7f50;
+    --hover-color: #7c623c;
+    --footer-color: #7a4b35;
+    --font-size-large: 36px;
+    --font-size-medium: 20px;
+    --font-size-small: 18px;
+    --font-size-xsmall: 14px;
+}
+
+/* Static Background Image Styling */
+.static-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('./assets/backgrounds/usopp-background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: -1;
+}
+
+/* Body */
+body {
+    background-color: var(--background-color);
+    color: var(--secondary-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 100vh;
+    padding: 20px;
+    font-size: var(--font-size-small);
+    font-family: 'Poppins', sans-serif;
+    cursor: none;
+}
+
+/* Header */
+header {
+    text-align: center;
+    margin-top: 30px;
+    color: var(--primary-color);
+}
+
+h1 {
+    font-size: var(--font-size-large);
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    font-family: 'Pirata One', cursive;
+}
+
+#usopp-quote {
+    font-size: var(--font-size-medium);
+    color: var(--hover-color);
+    font-style: italic;
+    margin-top: 15px;
+}
+
+/* Visibility Info */
+.visibility-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 30px 0;
+}
+
+#visibility-value {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--secondary-color);
+    margin-bottom: 10px;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+}
+
+#visibility-icon {
+    font-size: 48px;
+    margin-bottom: 20px;
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Chart */
+canvas {
+    width: 100%;
+    max-width: 600px;
+    height: 300px;
+    border: 2px solid var(--accent-color);
+    border-radius: 8px;
+    background-color: #ffec99;
+    opacity: 1;
+    z-index: 1; /* Set a lower z-index for the canvas */
+}
+
+/* Weather Details */
+#weather-details {
+    text-align: center;
+    font-size: var(--font-size-medium);
+    color: var(--secondary-color);
+}
+
+#weather-details div {
+    margin-bottom: 10px;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    font-size: var(--font-size-xsmall);
+    color: var(--footer-color);
+    padding: 10px 0;
+}
+
+/* Custom Cursor */
+#custom-cursor {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    background-image: url('./assets/usopp-cursor.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    pointer-events: none;
+    z-index: 9999; /* Ensure it's on top of other elements */
+    transition: transform 0.1s ease-out;
+    transform: translate(-50%, -50%);
+}
+
+#custom-cursor:hover {
+    transform: scale(1.2);
+}
+
+/* Floating Character Flair Icon */
+#character-flair {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 70px;
+    height: 70px;
+    background-image: url('./assets/Usopp.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: transparent;
+    z-index: 9999;
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Keyframes for the floating effect */
+@keyframes float {
+    0% {
+        transform: translateY(0); /* Starting position */
+    }
+    50% {
+        transform: translateY(-10px); /* Floating upwards */
+    }
+    100% {
+        transform: translateY(0); /* Ending position */
+    }
+}
+
+/* Dynamic Back to Homepage Button */
+.nav-button {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    padding: 10px 20px;
+    background-color: var(--primary-color);
+    color: white;
+    font-size: var(--font-size-small);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: bold;
+    z-index: 9999;
+    box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.3);
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.nav-button:hover {
+    background-color: var(--hover-color);
+    transform: scale(1.05);
+}
+
+/* Media Queries */
+@media (max-width: 768px) {
+    body {
+        font-size: 16px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    #visibility-value {
+        font-size: 22px;
+    }
+
+    #visibility-icon {
+        font-size: 40px;
+    }
+
+    canvas {
+        height: 250px;
+    }
+
+    #weather-details {
+        font-size: 16px;
+    }
+
+    #custom-cursor {
+        width: 45px;
+        height: 45px;
+    }
+
+    #character-flair {
+        width: 50px;
+        height: 50px;
+    }
+
+    .nav-button {
+        font-size: 14px;
+        padding: 8px 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        margin-top: 20px;
+    }
+}

@@ -1,0 +1,199 @@
+/* ==========================
+   Jinbei's Sea Conditions Page
+   ========================== */
+
+   * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+  }
+  
+  :root {
+    --primary-bg: #1e3c72; /* Deep Ocean Blue */
+    --accent-color: #00bcd4; /* Aquatic Cyan */
+    --highlight-color: #009688; /* Ocean Green */
+    --text-color: #fff;
+    --header-font-size: 2rem;
+    --content-font-size: 1.1rem;
+    --footer-font-size: 0.9rem;
+    --border-radius: 12px;
+    --card-shadow: rgba(0, 0, 0, 0.2);
+    --button-hover-bg: rgba(0, 188, 212, 0.1);
+    --button-hover-color: #00bcd4;
+  }
+  
+  body {
+    background-color: var(--primary-bg);
+    color: var(--text-color);
+    min-height: 100vh;
+    font-size: var(--content-font-size);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem;
+    justify-content: center;
+    cursor: none;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  /* Static Background */
+  .static-bg {
+    position: fixed;
+    inset: 0;
+    background-image: url("/assets/backgrounds/jinbei-background.jpg");
+    background-size: cover;
+    background-position: center center;
+    background-attachment: fixed;
+    filter: blur(8px);
+    z-index: -2;
+    transform: scale(1.2);
+  }
+  
+  /* Custom Cursor */
+  #custom-cursor {
+    position: fixed;
+    width: 70px;
+    height: 70px;
+    background-image: url("/assets/jinbei-cursor.png");
+    background-size: cover;
+    pointer-events: none;
+    z-index: 1000;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease-out;
+  }
+  
+  /* Character Flair */
+  #character-flair {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 80px;
+    height: 80px;
+    background: url("/assets/Jinbei.png") center/contain no-repeat;
+    animation: floaty 5s ease-in-out infinite;
+    z-index: 999;
+  }
+  
+  @keyframes floaty {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+  
+  /* Section */
+  .sea-conditions-section {
+    width: 100%;
+    max-width: 1000px;
+    background: rgba(0, 0, 0, 0.6);
+    border-radius: var(--border-radius);
+    box-shadow: 0 8px 20px var(--card-shadow);
+    padding: 2rem;
+    margin: 2rem auto;
+    text-align: center;
+    z-index: 2;
+  }
+  
+  .sea-conditions-header {
+    margin-bottom: 2rem;
+  }
+  
+  .sea-conditions-title {
+    font-size: var(--header-font-size);
+    background: linear-gradient(45deg, #00bcd4, #009688);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  .sea-conditions-subtitle {
+    color: var(--highlight-color);
+    font-style: italic;
+    margin-top: 0.5rem;
+  }
+  
+  /* Grid Layout */
+  .sea-conditions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin: 2rem 0;
+  }
+  
+  .condition-card {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(6px);
+    transition: transform 0.3s ease;
+  }
+  
+  .condition-card:hover {
+    transform: translateY(-5px);
+  }
+  
+  .condition-card h3 {
+    font-size: 1.2rem;
+    color: var(--accent-color);
+    margin-bottom: 0.5rem;
+  }
+  
+  .condition-card p {
+    font-size: 1.1rem;
+    color: var(--text-color);
+  }
+  
+  /* Footer */
+  .sea-conditions-footer {
+    font-size: var(--footer-font-size);
+    opacity: 0.8;
+  }
+  
+  /* Nav Button */
+  .nav-button {
+    background: var(--accent-color);
+    color: white;
+    font-size: 1.1rem;
+    padding: 0.8rem 2rem;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 2rem;
+    text-decoration: none;
+    display: inline-block;
+  }
+  
+  .nav-button:hover {
+    background-color: var(--button-hover-bg);
+    color: var(--button-hover-color);
+  }
+  
+  /* Responsive for Tablets and Mobiles */
+  @media (max-width: 768px) {
+    .sea-conditions-grid {
+      grid-template-columns: 1fr;
+    }
+  
+    #character-flair {
+      width: 60px;
+      height: 60px;
+    }
+  
+    #custom-cursor {
+      width: 50px;
+      height: 50px;
+    }
+  
+    .nav-button {
+      font-size: 1rem;
+      padding: 0.6rem 1.8rem;
+    }
+  }
+  

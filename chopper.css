@@ -1,0 +1,217 @@
+/* ==========================
+   Chopper's Health Tips Page
+   ========================== */
+
+   * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+  }
+  
+  :root {
+    --primary-bg: #f8f9fa;
+    --accent-color: #ff5722;
+    --highlight-color: #f44336;
+    --text-color: #333;
+    --header-font-size: 2rem;
+    --content-font-size: 1.25rem;
+    --footer-font-size: 0.9rem;
+    --border-radius: 12px;
+    --card-shadow: rgba(0, 0, 0, 0.1);
+    --button-hover-bg: rgba(255, 87, 34, 0.1);
+    --button-hover-color: #ff5722;
+  }
+  
+  /* Global Styles */
+  body {
+    background-color: var(--primary-bg);
+    color: var(--text-color);
+    min-height: 100vh;
+    font-size: var(--content-font-size);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem;
+    justify-content: center;
+    cursor: none;
+    position: relative;
+    overflow: hidden; /* Prevents the body from being scrollable due to background */
+  }
+  
+  /* Static Background */
+  .static-bg {
+    position: fixed;
+    inset: 0;
+    background-image: url('/assets/backgrounds/chopper-background.jpg');
+    background-size: cover;
+    background-position: center center;
+    background-attachment: fixed;
+    filter: blur(8px);
+    z-index: -2;
+    transform: scale(1.2); /* Slightly reduce the stretch of the image */
+  }
+  
+  /* Custom Cursor */
+  #custom-cursor {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    background-image: url('/assets/chopper-cursor.png');
+    background-size: cover;
+    pointer-events: none;
+    z-index: 1000;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease-out;
+  }
+  
+  /* Floating Character Flair */
+  #character-flair {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 80px;
+    height: 80px;
+    background: url('/assets/Chopper.png') center/contain no-repeat;
+    animation: floaty 5s ease-in-out infinite;
+    z-index: 999;
+  }
+  
+  @keyframes floaty {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  
+  /* Health Tips Section */
+  .health-tips-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.85); /* Light transparency for background */
+    border-radius: var(--border-radius);
+    box-shadow: 0 8px 20px var(--card-shadow);
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    overflow: hidden; /* Keeps the content well-contained */
+  }
+  
+  .health-tips-container {
+    width: 100%;
+  }
+  
+  .health-tips-header {
+    margin-bottom: 1.5rem;
+  }
+  
+  .health-tips-title {
+    font-size: var(--header-font-size);
+    color: var(--accent-color);
+    font-weight: 600;
+    background: linear-gradient(45deg, #ff5722, #ff9800);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+  
+  .health-tips-subtitle {
+    font-size: 1.2rem;
+    color: var(--highlight-color);
+    font-style: italic;
+    margin-top: 0.5rem;
+  }
+  
+  /* Health Tip Message */
+  .health-tip-message {
+    font-size: var(--content-font-size);
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+    color: var(--text-color);
+  }
+  
+  .default-tip {
+    color: var(--highlight-color);
+    font-style: italic;
+  }
+  
+  /* Back to Homepage Button */
+  /* Navigation Button Styles */
+.nav-button {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    padding: 10px 15px;
+    border-radius: 10px;
+    font-size: 1rem;
+    text-decoration: none;
+    font-family: "Poppins", sans-serif;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    transition: background 0.3s ease;
+    z-index: 10000;
+  }
+  
+  .nav-button:hover {
+    background: rgba(255, 193, 7, 0.8);
+    color: #000;
+  }
+  
+  
+  /* Footer Section */
+  .health-tips-footer {
+    font-size: var(--footer-font-size);
+    color: var(--text-color);
+    opacity: 0.7;
+  }
+  
+  /* Button Styling for Interactions */
+  button {
+    background: var(--accent-color);
+    color: white;
+    font-size: 1.1rem;
+    padding: 0.8rem 2rem;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  button:hover {
+    background-color: var(--button-hover-bg);
+    color: var(--button-hover-color);
+  }
+  
+  /* Mobile and Tablet Responsiveness */
+  @media (max-width: 768px) {
+    .health-tips-container {
+      width: 90%;
+    }
+  
+    .health-tips-title {
+      font-size: 1.8rem;
+    }
+  
+    .health-tip-message {
+      padding: 1.2rem;
+    }
+  
+    #character-flair {
+      width: 60px;
+      height: 60px;
+    }
+  
+    #custom-cursor {
+      width: 50px;
+      height: 50px;
+    }
+  }
+  

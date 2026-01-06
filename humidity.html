@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Brook - Humidity Forecast</title>
+
+    <!-- Font Imports -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="brook.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="text-white">
+    <!-- 🎥 Live Background Video -->
+    <video id="brook-background" autoplay muted loop>
+      <source src="/assets/backgrounds/brook-background.mp4" type="video/mp4" />
+    </video>
+
+    <!-- Custom Cursor -->
+    <div id="custom-cursor"></div>
+
+    <!-- Navigation Back Button -->
+    <a href="index.html#crew" class="nav-button">← Back to Homepage</a>
+
+    <!-- Audio Player for Bink's Sake -->
+    <audio id="binks-sake" autoplay loop>
+      <source src="/assets/music/binks-sake.mp3" type="audio/mp3" />
+    </audio>
+
+    <!-- 🎵 Dynamic Music Notes Container -->
+    <div
+      id="music-notes-container"
+      class="fixed top-0 left-0 w-full h-full pointer-events-none z-50"
+    ></div>
+
+    <div
+      class="relative min-h-screen flex flex-col items-center justify-start py-10 px-4 fog"
+    >
+      <!-- Brook Intro -->
+      <h1 class="text-4xl font-bold text-center mb-2">
+        Brook’s Humidity Forecast
+      </h1>
+      <p class="text-center italic text-lg">
+        “Even my bones feel the moisture, yohohoho~”
+      </p>
+
+      <!-- Live Humidity Display -->
+      <div
+        class="mt-10 bg-white/10 rounded-xl p-6 w-full max-w-md text-center shadow-xl"
+      >
+        <h2 class="text-2xl font-semibold mb-2">Current Humidity</h2>
+        <p id="humidity-value" class="text-4xl font-bold text-blue-300">--%</p>
+        <p class="text-sm mt-1 text-gray-200">Based on your location</p>
+      </div>
+
+      <!-- Chart Display -->
+      <div class="w-full max-w-xl mt-10">
+        <canvas id="humidityChart"></canvas>
+      </div>
+
+      <!-- Tips Section -->
+      <div class="bg-white/10 rounded-xl p-6 mt-10 max-w-xl w-full shadow-md">
+        <h3 class="text-xl font-semibold mb-2">Brook's Tips for Humid Days</h3>
+        <ul class="list-disc list-inside space-y-1 text-gray-200">
+          <li>Stay hydrated—water, not milk, yohohoho~</li>
+          <li>Use a dehumidifier or fan to reduce moisture indoors</li>
+          <li>Wear breathable clothing</li>
+          <li>Take care of your skin—humidity can cause breakouts</li>
+        </ul>
+      </div>
+
+      <!-- Quote Rotator -->
+      <div class="mt-10 italic text-lg text-center max-w-xl" id="brook-quote">
+        "This humidity makes even my afro frizzier, and I don't have skin!" –
+        Brook
+      </div>
+    </div>
+
+    <!-- Brook JS File -->
+    <script src="brook.js"></script>
+
+    <!-- Dynamic Floating Notes Script -->
+    <script>
+      const musicNotesContainer = document.getElementById(
+        "music-notes-container"
+      );
+      const symbols = ["🎵", "🎶", "♫", "♬"];
+
+      function spawnNote() {
+        const note = document.createElement("span");
+        note.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        note.style.position = "absolute";
+        note.style.left = Math.random() * 100 + "vw";
+        note.style.bottom = "-40px";
+        note.style.fontSize = `${20 + Math.random() * 20}px`;
+        note.style.opacity = "0.8";
+        note.style.animation = "floatNote linear";
+        note.style.animationDuration = `${6 + Math.random() * 4}s`;
+
+        // Optional Tailwind style classes for smoother UI (if you’re using Tailwind for animations)
+        note.classList.add("pointer-events-none");
+
+        musicNotesContainer.appendChild(note);
+
+        setTimeout(() => {
+          note.remove();
+        }, 10000);
+      }
+
+      setInterval(spawnNote, 600);
+    </script>
+
+    <!-- Floating Animation (add in your brook.css if not already present) -->
+    <style>
+      @keyframes floatNote {
+        0% {
+          transform: translateY(0);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-100vh);
+          opacity: 0;
+        }
+      }
+    </style>
+  </body>
+</html>

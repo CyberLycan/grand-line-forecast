@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nami's Weather Report</title>
+    <link rel="stylesheet" href="nami.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Poppins&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Live Background Video -->
+    <video autoplay muted loop playsinline id="bg-video">
+      <source src="assets/backgrounds/nami-background.mp4" type="video/mp4" />
+    </video>
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor"></div>
+
+    <!-- Navigation Back Button -->
+    <a href="index.html#crew" class="nav-button">← Back to Homepage</a>
+
+    <!-- Nami Flair Image -->
+    <img src="assets/Nami.png" alt="Nami flair" class="nami-flair" />
+
+    <!-- Main Heading -->
+    <h1 style="text-align: center;">Nami's Weather Report</h1>
+    <p class="quote" style="text-align: center;">
+      "Reading the weather isn't luck, it's a skill!"
+    </p>
+
+    <!-- Current Weather Section -->
+    <div class="weather-report" style="text-align: center;">
+      <div class="section">
+        <h2>🌡️ Temperature</h2>
+        <p id="temp">Loading temperature...</p>
+      </div>
+      <div class="section">
+        <h2>🌤️ Current Condition</h2>
+        <p id="condition">Loading condition...</p>
+      </div>
+      <div class="section">
+        <h2>💧 Humidity Levels</h2>
+        <p id="humidity">Loading humidity...</p>
+      </div>
+      <div class="section">
+        <h2>🌬️ Wind Speed</h2>
+        <p id="wind">Loading wind speed...</p>
+      </div>
+      <div class="section">
+        <h2>🧭 Nami's Advice</h2>
+        <p id="advice">Nami is analyzing the skies...</p>
+      </div>
+    </div>
+
+    <!-- Forecast Section Title -->
+    <h2 class="forecast-section-title">🗓️ 5-Day Forecast</h2>
+    <div class="forecast-tray" id="five-day-forecast">
+      <!-- Forecast items will be injected by nami.js -->
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      Made with ♥ for the Navigator of the Sunny ☀️ — “I’ll navigate us through anything.”
+    </footer>
+
+    <script src="nami.js"></script>
+  </body>
+</html>

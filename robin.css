@@ -1,0 +1,262 @@
+/* ===================== */
+/* Nico Robin - UV Index */
+/* ===================== */
+
+/* Base Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+:root {
+    --primary-color: #ccaae1; /* Deep purple for elegance */
+    --secondary-color: #ffffff;
+    --background-color: #f5f0ea;
+    --accent-color: #cf7b9e; /* Rose tint */
+    --hover-color: #af84d4;
+    --footer-color: #3e2a4d;
+    --font-size-large: 36px;
+    --font-size-medium: 20px;
+    --font-size-small: 18px;
+    --font-size-xsmall: 14px;
+    text-shadow: #fceffb;
+}
+
+/* Static Background */
+.static-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('../assets/backgrounds/robin-background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: -1;
+    filter: brightness(0.95);
+}
+
+body {
+    background-color: var(--background-color);
+    color: var(--secondary-color);
+    min-height: 100vh;
+    padding: 150px 100px 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: none;
+    font-size: var(--font-size-small);
+}
+
+/* Header */
+header {
+    text-align: center;
+    margin-top: 40px;
+    color: var(--primary-color);
+}
+
+h1 {
+    font-size: var(--font-size-large);
+    font-family: 'Pirata One', cursive;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+#robin-quote {
+    font-size: var(--font-size-medium);
+    color: var(--hover-color);
+    font-style: italic;
+    margin-top: 15px;
+}
+
+/* UV Index Info */
+.uv-index-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 30px 0;
+    text-align: center;
+}
+
+#uv-value {
+    font-size: 26px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: var(--secondary-color);
+}
+
+#uv-icon {
+    font-size: 50px;
+    margin-bottom: 20px;
+    animation: float 3s ease-in-out infinite;
+}
+
+#uv-risk-tray {
+    background-color: #fff6fc;
+    padding: 15px 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    max-width: 400px;
+}
+
+.risk-label, .protection-tip {
+    font-size: var(--font-size-small);
+    margin: 8px 0;
+    color:#cf7b9e;
+}
+
+/* Chart Section */
+.chart-section {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0 40px;
+    width: 100%; /* Ensure it takes the full width of the parent container */
+}
+
+canvas {
+    width: 80% !important; /* Ensures the chart takes 80% of the container width */
+    height: 350px !important; /* Increased height for the chart */
+    border: 2px solid var(--primary-color);
+    border-radius: 10px;
+    background-color: #fceffb;
+    opacity: 1;
+    max-width: 800px; /* Maximum width to prevent stretching */
+}
+
+/* Weather Details */
+#weather-details {
+    text-align: center;
+    font-size: var(--font-size-medium);
+    color: var(--secondary-color);
+    margin-bottom: 30px;
+}
+
+#weather-details div {
+    margin-bottom: 8px;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    font-size: var(--font-size-xsmall);
+    color: var(--footer-color);
+    padding: 12px 0;
+}
+
+/* Custom Cursor */
+#custom-cursor {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    background-image: url('../assets/robin-cursor.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s ease-out;
+    transform: translate(-50%, -50%);
+}
+
+#custom-cursor:hover {
+    transform: scale(1.2);
+}
+
+/* Floating Character Flair */
+#character-flair {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 70px;
+    height: 70px;
+    background-image: url('../assets/Robin.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: transparent;
+    z-index: 9999;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+/* Navigation Button */
+.nav-button {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    padding: 10px 20px;
+    background-color: var(--primary-color);
+    color: #fff;
+    font-size: var(--font-size-small);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: bold;
+    z-index: 9999;
+    box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.nav-button:hover {
+    background-color: var(--hover-color);
+    transform: scale(1.05);
+}
+
+/* Responsive Tweaks */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 28px;
+    }
+
+    #uv-value {
+        font-size: 22px;
+    }
+
+    #uv-icon {
+        font-size: 40px;
+    }
+
+    .nav-button {
+        font-size: 14px;
+        padding: 8px 16px;
+    }
+
+    #character-flair {
+        width: 100px;
+        height: 100px;
+    }
+
+    #custom-cursor {
+        width: 45px;
+        height: 45px;
+    }
+
+    canvas {
+        width: 90% !important; /* Adjust canvas width for smaller screens */
+        height: 300px !important; /* Adjusted height for smaller screens */
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        margin-top: 20px;
+    }
+
+    .chart-section {
+        margin: 10px 0;
+    }
+}

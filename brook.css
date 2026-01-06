@@ -1,0 +1,182 @@
+/* 🔁 Live Video Background Setup */
+#brook-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  min-width: 100%;
+  min-height: 100%;
+  object-fit: cover;
+  z-index: -1; /* Makes sure the video stays behind other content */
+  pointer-events: none; /* Prevents the video from interfering with interactions */
+}
+
+/* Page Font & Default Setup */
+body {
+  font-family: "Poppins", sans-serif; /* Use Poppins for body text */
+  overflow-x: hidden;
+  cursor: none; /* Hide default cursor */
+}
+
+/* 🌫️ Misty, ghostly soul effect without the blur */
+.fog {
+  background: rgba(0, 0, 0, 0.4); /* Keep the dark transparent background */
+  border-radius: 1rem;
+  box-shadow: 0 0 40px rgba(255, 255, 255, 0.1);
+}
+
+/* 🎵 Floating music notes (soul effect) */
+.note {
+  position: absolute;
+  animation: float 8s ease-in-out infinite;
+  opacity: 0.5;
+  color: #ffffffaa;
+  text-shadow: 0 0 6px #f9f9f9;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(100vh) rotate(0deg);
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-10vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* 📝 Typography */
+h1 {
+  font-family: "Pirata One", cursive; /* Use Pirata One for headings */
+  color: #fdfdfd;
+  text-shadow: 0 0 8px #88e1ff;
+  letter-spacing: 1px;
+}
+
+p,
+li {
+  font-family: "Poppins", sans-serif; /* Use Poppins for paragraphs and list items */
+  color: #e0e0e0;
+}
+
+#humidity-value {
+  color: #63b3ed;
+  text-shadow: 0 0 4px rgba(99, 179, 237, 0.7);
+}
+
+/* 📊 Chart container */
+canvas {
+  background: rgba(0, 0, 0, 0.7); /* Dark background for the chart */
+  border-radius: 1rem;
+  padding: 1rem;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5); /* Darker shadow effect */
+}
+
+/* 💡 Tips styling */
+ul li {
+  font-style: italic;
+  padding-left: 0.5rem;
+}
+
+/* 💬 Rotating quote section */
+#brook-quote {
+  font-family: "Poppins", sans-serif; /* Use Poppins for quotes */
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 1rem;
+  border-radius: 1rem;
+  text-shadow: 0 0 6px #fff;
+  animation: pulse 5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* 🖱️ Custom Cursor Style */
+#custom-cursor {
+  position: fixed;
+  width: 70px;
+  height: 70px;
+  pointer-events: none;
+  background-size: contain;
+  background-repeat: no-repeat;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s ease-out;
+}
+
+/* 👑 Character Flair Style */
+#character-flair {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  height: 70px;
+  width: 70px;
+  opacity: 0.9;
+  z-index: 9999;
+  filter: drop-shadow(0 0 5px white);
+}
+
+/* Live Humidity Display Card */
+.bg-white {
+  background: rgba(
+    0,
+    0,
+    0,
+    0.8
+  ); /* Darker, less transparent black background */
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.7); /* Stronger shadow for better visibility */
+}
+
+/* Humidity Percentage Card */
+#humidity-value {
+  color: #63b3ed; /* Blue color for visibility */
+  text-shadow: 0 0 6px rgba(99, 179, 237, 0.7); /* Soft blue glow for text */
+}
+
+/* ⬅️ Floating Back Button */
+.nav-button {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  padding: 10px 20px;
+  border-radius: 9999px;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.2);
+  z-index: 999; /* Above everything else except the cursor and flair */
+  transition: background 0.3s ease, transform 0.3s ease;
+  animation: bounce-slow 3s infinite;
+  text-decoration: none;
+}
+
+/* 👆 Hover effect */
+.nav-button:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-2px);
+}
+
+/* ⬆️ Gentle bounce animation */
+@keyframes bounce-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grand Line Forecast</title>
+    <!-- Link to external CSS and fonts -->
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Poppins&display=swap"
+      rel="stylesheet"/>
+
+    <style>
+      /* Hide default system cursor for the entire page */
+      * {
+        cursor: none !important; /* Hide cursor everywhere */
+      }
+
+      /* Custom cursor using your PNG */
+      .custom-cursor {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 48px;
+        height: 48px;
+        background: url("/assets/cursor.png") no-repeat center center;
+        background-size: cover;
+        pointer-events: none; /* Ensure cursor doesn't block interactions */
+        z-index: 9999; /* Ensure cursor stays on top of other elements */
+        transform: translate(-50%, -50%) scale(1);
+        transition: transform 0.2s ease;
+      }
+
+      /* Disable cursor on all interactive elements */
+      button,
+      a,
+      .icon-card,
+      .icon-card * {
+        cursor: none !important;
+      }
+    </style>
+
+    <script src="script.js" defer></script>
+  </head>
+
+  <body>
+    <!-- Custom Cursor Element -->
+    <div class="custom-cursor"></div>
+
+    <!-- Page Header -->
+    <header>
+      <h1>
+        <img
+          src="Karthik/assets/onepiece-logo.png"
+          alt="One Piece Logo"
+          style="height: 80px; width: 80px; vertical-align: middle; margin-right: 10px;"
+        />
+        <span style="font-family: 'Pirata One', cursive">Grand Line Forecast</span>
+      </h1>
+      <p class="subtitle">Navigate your skies with the Straw Hats</p>
+    </header>
+
+    <!-- Loader Section shown while fetching location -->
+    <section id="loader" class="hidden">
+      <img src="assets/loadingicon.png" alt="Buffering" />
+      <p>Setting the sails…</p>
+    </section>
+
+    <!-- Main Section with location button and character tray -->
+    <main>
+      <!-- Location Access Button -->
+      <button id="getLocationBtn">⚓ Allow Location Access</button>
+
+      <!-- Crew Tray shown after location is granted -->
+      <section id="crewTray" class="hidden">
+        <h2>What would you like to know?</h2>
+        <div id="crew" class="icon-grid">
+          <!-- Nami for Weather -->
+          <div class="icon-card" onclick="goToPage('weather.html')">
+            <img src="assets/Nami.png" alt="Nami - Weather" />
+            <p>Weather</p>
+          </div>
+
+          <!-- Sanji for Wind Speed -->
+          <div class="icon-card" onclick="goToPage('wind.html')">
+            <img src="assets/Sanji.png" alt="Sanji - Wind Speed" />
+            <p>Wind Speed</p>
+          </div>
+
+          <!-- Brook for Humidity -->
+          <div class="icon-card" onclick="goToPage('humidity.html')">
+            <img src="assets/Brook.png" alt="Brook - Humidity" />
+            <p>Humidity</p>
+          </div>
+
+          <!-- Zoro for AQI -->
+          <div class="icon-card" onclick="goToPage('aqi.html')">
+            <img src="assets/Zoro.png" alt="Zoro - AQI" />
+            <p>AQ Index</p>
+          </div>
+
+          <!-- Usopp for Visibility -->
+          <div class="icon-card" onclick="goToPage('visibility.html')">
+            <img src="assets/Usopp.png" alt="Usopp - Visibility" />
+            <p>Visibility</p>
+          </div>
+
+          <!-- Robin for UV Index -->
+          <div class="icon-card" onclick="goToPage('uv.html')">
+            <img src="assets/Robin.png" alt="Robin - UV Index" />
+            <p>UV Index</p>
+          </div>
+
+          <!-- Franky for Atmospheric Pressure -->
+          <div class="icon-card" onclick="goToPage('pressure.html')">
+            <img src="assets/Franky.png" alt="Franky - Pressure" />
+            <p>Pressure</p>
+          </div>
+
+          <!-- Chopper for Health Advisory -->
+          <div class="icon-card" onclick="goToPage('health.html')">
+            <img src="assets/Chopper.png" alt="Chopper - Health Tips" />
+            <p>Health Tips</p>
+          </div>
+
+          <!-- Jinbe for Ocean Conditions -->
+          <div class="icon-card" onclick="goToPage('sea.html')">
+            <img src="assets/Jinbei.png" alt="Jinbe - Sea Conditions" />
+            <p>Sea Conditions</p>
+          </div>
+
+          <!-- Luffy for Overall Summary -->
+          <div class="icon-card" onclick="goToPage('summary.html')">
+            <img src="assets/Luffy.png" alt="Luffy - Summary" />
+            <p>Summary</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Page Footer -->
+    <footer>
+      <p>Made with ♥ by the Sunny Crew</p>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+      const getLocationBtn = document.getElementById("getLocationBtn");
+      const loader = document.getElementById("loader");
+      const crewTray = document.getElementById("crewTray");
+      const cursor = document.querySelector(".custom-cursor");
+
+      // Cursor movement tracking
+      document.addEventListener("mousemove", (e) => {
+        cursor.style.left = e.clientX + "px";
+        cursor.style.top = e.clientY + "px";
+      });
+
+      // Grow cursor on interactive hover
+      const hoverTargets = document.querySelectorAll("button, a, .icon-card");
+      hoverTargets.forEach((el) => {
+        el.addEventListener("mouseenter", () => {
+          cursor.style.transform = "translate(-50%, -50%) scale(1.5)";
+        });
+        el.addEventListener("mouseleave", () => {
+          cursor.style.transform = "translate(-50%, -50%) scale(1)";
+        });
+      });
+
+      // Handle location access and display loader
+      getLocationBtn.addEventListener("click", () => {
+        getLocationBtn.style.display = "none";
+        loader.classList.remove("hidden");
+
+        navigator.geolocation.getCurrentPosition(
+          (position) => {
+            const coords = {
+              lat: position.coords.latitude,
+              lon: position.coords.longitude,
+            };
+            localStorage.setItem("coords", JSON.stringify(coords));
+
+            setTimeout(() => {
+              loader.classList.add("hidden");
+              crewTray.classList.remove("hidden");
+            }, 2000);
+          },
+          (error) => {
+            alert("Location access denied. Please enable location services.");
+            getLocationBtn.style.display = "block";
+            loader.classList.add("hidden");
+          }
+        );
+      });
+
+      function goToPage(page) {
+        window.location.href = page;
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sanji's Wind Speed Analysis</title>
+    <link rel="stylesheet" href="sanji.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Poppins&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- 🔥 Live Video Background -->
+    <video class="video-bg" autoplay muted loop playsinline>
+      <source src="assets/backgrounds/wind-background.mp4" type="video/mp4" />
+    </video>
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor"></div>
+
+    <!-- Navigation Back Button to the Crew Tray -->
+    <a href="index.html#crewTray" class="nav-button">← Back to Homepage</a>
+
+    <!-- Sanji Flair Image -->
+    <img src="assets/Sanji.png" alt="Sanji flair" class="sanji-flair" />
+
+    <!-- Main Heading -->
+    <h1>Sanji's Wind Speed Analysis</h1>
+    <br />
+    <p class="quote">"The wind knows no boundaries, but I’ll keep it in check!"</p>
+
+    <!-- Current Wind Speed Section -->
+    <div class="wind-report" style="text-align: center;">
+      <div class="section">
+        <h2>🌬️ Current Wind Speed</h2>
+        <p id="wind-speed">Loading wind speed...</p>
+      </div>
+      <div class="section">
+        <h2>🌀 Wind Direction</h2>
+        <p id="wind-direction">Loading wind direction...</p>
+      </div>
+      <div class="section">
+        <h2>🌬️ Wind Gusts</h2>
+        <p id="wind-gusts">Loading gusts...</p>
+      </div>
+      <div class="section">
+        <h2>💨 Sanji's Wind Tips</h2>
+        <p id="wind-tips">Sanji is cooking up some tips...</p>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      Made with ♥ by the Cook of the Sunny 🍳 — “The wind is my ally in the kitchen!”
+    </footer>
+
+    <script src="sanji.js"></script>
+  </body>
+</html>

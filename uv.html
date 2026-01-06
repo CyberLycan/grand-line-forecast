@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Nico Robin - UV Index</title>
+    <link rel="stylesheet" href="robin.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Poppins&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Static Live Background -->
+    <div class="static-bg"></div>
+
+    <!-- Custom Cursor -->
+    <div id="custom-cursor"></div>
+
+    <!-- Character Flair (Floating) -->
+    <div id="character-flair"></div>
+
+    <!-- Navigation Button -->
+    <a href="index.html" class="nav-button">Back to Homepage</a>
+
+    <!-- Header -->
+    <header>
+        <h1>UV Index Forecast</h1>
+        <p id="robin-quote">"Sometimes the sun burns the brightest secrets into the skin of the world."</p>
+    </header>
+
+    <!-- UV Index Info -->
+    <section class="uv-index-info">
+        <div id="uv-value">UV Index: <span>--</span></div>
+        <div id="uv-icon">🌞</div>
+        <div id="uv-risk-tray">
+            <p class="risk-label">Risk Level: <span id="risk-level">--</span></p>
+            <p class="protection-tip">Protection Tip: <span id="protection-tip">--</span></p>
+        </div>
+    </section>
+
+    <!-- UV History Chart -->
+    <section class="chart-section">
+        <canvas id="uvChart"></canvas>
+    </section>
+
+    <!-- Weather Details (if needed) -->
+    <section id="weather-details">
+        <div>Temperature: <span id="temp">--</span>°C</div>
+        <div>Humidity: <span id="humidity">--</span>%</div>
+        <div>Time: <span id="current-time">--</span></div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Powered by Nico Robin’s Ancient Knowledge ✧ Grand Line Forecast © 2025</p>
+    </footer>
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- External JS -->
+    <script src="robin.js"></script>
+</body>
+</html>
